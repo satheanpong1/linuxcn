@@ -1,0 +1,15 @@
+(AB jog helper - moves A and B together, then returns to G90)
+o<ab_plus> sub
+    #<step> = #1
+    G91
+    G1 A[#<step>] B[#<step>]
+    G90
+o<ab_plus> endsub
+
+o<ab_minus> sub
+    #<step> = #1
+    G91
+    G1 A[-#<step>] B[-#<step>]
+    G90
+o<ab_minus> endsub
+m2

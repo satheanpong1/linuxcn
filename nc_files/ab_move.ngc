@@ -1,0 +1,18 @@
+G40 G90             (absolute, cutter comp off)
+F5000
+G1 A0 B0
+M65 P31   (instant toggle DO1)
+M65 P30   (instant toggle DO1)
+G4 P0.3
+G1 Y-380
+G40                   (redundant: ensure comp canceled before DO commands)
+M64 P30   (instant toggle DO1)
+G4 P0.2
+G1 V600 
+G1 U300 
+G1 Y 100
+G1 Z-300
+G1 Y -250
+M64 P30   (instant toggle DO1)
+G1 X900
+M2

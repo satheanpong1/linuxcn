@@ -1,0 +1,403 @@
+# PyVCP DO panel hookup (runs after Axis GUI is up so pyvcp pins exist)
+
+loadrt conv_bit_float count=32
+loadrt mult2 count=32
+loadrt sum2 count=31
+loadrt or2 count=32
+loadrt conv_float_u32 count=1
+
+addf conv-bit-float.0 servo-thread
+addf conv-bit-float.1 servo-thread
+addf conv-bit-float.2 servo-thread
+addf conv-bit-float.3 servo-thread
+addf conv-bit-float.4 servo-thread
+addf conv-bit-float.5 servo-thread
+addf conv-bit-float.6 servo-thread
+addf conv-bit-float.7 servo-thread
+addf conv-bit-float.8 servo-thread
+addf conv-bit-float.9 servo-thread
+addf conv-bit-float.10 servo-thread
+addf conv-bit-float.11 servo-thread
+addf conv-bit-float.12 servo-thread
+addf conv-bit-float.13 servo-thread
+addf conv-bit-float.14 servo-thread
+addf conv-bit-float.15 servo-thread
+addf conv-bit-float.16 servo-thread
+addf conv-bit-float.17 servo-thread
+addf conv-bit-float.18 servo-thread
+addf conv-bit-float.19 servo-thread
+addf conv-bit-float.20 servo-thread
+addf conv-bit-float.21 servo-thread
+addf conv-bit-float.22 servo-thread
+addf conv-bit-float.23 servo-thread
+addf conv-bit-float.24 servo-thread
+addf conv-bit-float.25 servo-thread
+addf conv-bit-float.26 servo-thread
+addf conv-bit-float.27 servo-thread
+addf conv-bit-float.28 servo-thread
+addf conv-bit-float.29 servo-thread
+addf conv-bit-float.30 servo-thread
+addf conv-bit-float.31 servo-thread
+
+addf mult2.0 servo-thread
+addf mult2.1 servo-thread
+addf mult2.2 servo-thread
+addf mult2.3 servo-thread
+addf mult2.4 servo-thread
+addf mult2.5 servo-thread
+addf mult2.6 servo-thread
+addf mult2.7 servo-thread
+addf mult2.8 servo-thread
+addf mult2.9 servo-thread
+addf mult2.10 servo-thread
+addf mult2.11 servo-thread
+addf mult2.12 servo-thread
+addf mult2.13 servo-thread
+addf mult2.14 servo-thread
+addf mult2.15 servo-thread
+addf mult2.16 servo-thread
+addf mult2.17 servo-thread
+addf mult2.18 servo-thread
+addf mult2.19 servo-thread
+addf mult2.20 servo-thread
+addf mult2.21 servo-thread
+addf mult2.22 servo-thread
+addf mult2.23 servo-thread
+addf mult2.24 servo-thread
+addf mult2.25 servo-thread
+addf mult2.26 servo-thread
+addf mult2.27 servo-thread
+addf mult2.28 servo-thread
+addf mult2.29 servo-thread
+addf mult2.30 servo-thread
+addf mult2.31 servo-thread
+
+addf sum2.0 servo-thread
+addf sum2.1 servo-thread
+addf sum2.2 servo-thread
+addf sum2.3 servo-thread
+addf sum2.4 servo-thread
+addf sum2.5 servo-thread
+addf sum2.6 servo-thread
+addf sum2.7 servo-thread
+addf sum2.8 servo-thread
+addf sum2.9 servo-thread
+addf sum2.10 servo-thread
+addf sum2.11 servo-thread
+addf sum2.12 servo-thread
+addf sum2.13 servo-thread
+addf sum2.14 servo-thread
+addf sum2.15 servo-thread
+addf sum2.16 servo-thread
+addf sum2.17 servo-thread
+addf sum2.18 servo-thread
+addf sum2.19 servo-thread
+addf sum2.20 servo-thread
+addf sum2.21 servo-thread
+addf sum2.22 servo-thread
+addf sum2.23 servo-thread
+addf sum2.24 servo-thread
+addf sum2.25 servo-thread
+addf sum2.26 servo-thread
+addf sum2.27 servo-thread
+addf sum2.28 servo-thread
+addf sum2.29 servo-thread
+addf sum2.30 servo-thread
+
+addf or2.0 servo-thread
+addf or2.1 servo-thread
+addf or2.2 servo-thread
+addf or2.3 servo-thread
+addf or2.4 servo-thread
+addf or2.5 servo-thread
+addf or2.6 servo-thread
+addf or2.7 servo-thread
+addf or2.8 servo-thread
+addf or2.9 servo-thread
+addf or2.10 servo-thread
+addf or2.11 servo-thread
+addf or2.12 servo-thread
+addf or2.13 servo-thread
+addf or2.14 servo-thread
+addf or2.15 servo-thread
+addf or2.16 servo-thread
+addf or2.17 servo-thread
+addf or2.18 servo-thread
+addf or2.19 servo-thread
+addf or2.20 servo-thread
+addf or2.21 servo-thread
+addf or2.22 servo-thread
+addf or2.23 servo-thread
+addf or2.24 servo-thread
+addf or2.25 servo-thread
+addf or2.26 servo-thread
+addf or2.27 servo-thread
+addf or2.28 servo-thread
+addf or2.29 servo-thread
+addf or2.30 servo-thread
+addf or2.31 servo-thread
+
+addf conv-float-u32.0 servo-thread
+
+setp mult2.0.in1 1
+setp mult2.1.in1 2
+setp mult2.2.in1 4
+setp mult2.3.in1 8
+setp mult2.4.in1 16
+setp mult2.5.in1 32
+setp mult2.6.in1 64
+setp mult2.7.in1 128
+setp mult2.8.in1 256
+setp mult2.9.in1 512
+setp mult2.10.in1 1024
+setp mult2.11.in1 2048
+setp mult2.12.in1 4096
+setp mult2.13.in1 8192
+setp mult2.14.in1 16384
+setp mult2.15.in1 32768
+setp mult2.16.in1 65536
+setp mult2.17.in1 131072
+setp mult2.18.in1 262144
+setp mult2.19.in1 524288
+setp mult2.20.in1 1048576
+setp mult2.21.in1 2097152
+setp mult2.22.in1 4194304
+setp mult2.23.in1 8388608
+setp mult2.24.in1 16777216
+setp mult2.25.in1 33554432
+setp mult2.26.in1 67108864
+setp mult2.27.in1 134217728
+setp mult2.28.in1 268435456
+setp mult2.29.in1 536870912
+setp mult2.30.in1 1073741824
+setp mult2.31.in1 2147483648
+
+net do00-motion motion.digital-out-00 => or2.0.in0
+net do01-motion motion.digital-out-01 => or2.1.in0
+net do02-motion motion.digital-out-02 => or2.2.in0
+net do03-motion motion.digital-out-03 => or2.3.in0
+net do04-motion motion.digital-out-04 => or2.4.in0
+net do05-motion motion.digital-out-05 => or2.5.in0
+net do06-motion motion.digital-out-06 => or2.6.in0
+net do07-motion motion.digital-out-07 => or2.7.in0
+net do08-motion motion.digital-out-08 => or2.8.in0
+net do09-motion motion.digital-out-09 => or2.9.in0
+net do10-motion motion.digital-out-10 => or2.10.in0
+net do11-motion motion.digital-out-11 => or2.11.in0
+net do12-motion motion.digital-out-12 => or2.12.in0
+net do13-motion motion.digital-out-13 => or2.13.in0
+net do14-motion motion.digital-out-14 => or2.14.in0
+net do15-motion motion.digital-out-15 => or2.15.in0
+net do16-motion motion.digital-out-16 => or2.16.in0
+net do17-motion motion.digital-out-17 => or2.17.in0
+net do18-motion motion.digital-out-18 => or2.18.in0
+net do19-motion motion.digital-out-19 => or2.19.in0
+net do20-motion motion.digital-out-20 => or2.20.in0
+net do21-motion motion.digital-out-21 => or2.21.in0
+net do22-motion motion.digital-out-22 => or2.22.in0
+net do23-motion motion.digital-out-23 => or2.23.in0
+net do24-motion motion.digital-out-24 => or2.24.in0
+net do25-motion motion.digital-out-25 => or2.25.in0
+net do26-motion motion.digital-out-26 => or2.26.in0
+net do27-motion motion.digital-out-27 => or2.27.in0
+net do28-motion motion.digital-out-28 => or2.28.in0
+net do29-motion motion.digital-out-29 => or2.29.in0
+net do30-motion motion.digital-out-30 => or2.30.in0
+net do31-motion motion.digital-out-31 => or2.31.in0
+net do00-manual pyvcp.do0 => or2.0.in1
+net do01-manual pyvcp.do1 => or2.1.in1
+net do02-manual pyvcp.do2 => or2.2.in1
+net do03-manual pyvcp.do3 => or2.3.in1
+net do04-manual pyvcp.do4 => or2.4.in1
+net do05-manual pyvcp.do5 => or2.5.in1
+net do06-manual pyvcp.do6 => or2.6.in1
+net do07-manual pyvcp.do7 => or2.7.in1
+net do08-manual pyvcp.do8 => or2.8.in1
+net do09-manual pyvcp.do9 => or2.9.in1
+net do10-manual pyvcp.do10 => or2.10.in1
+net do11-manual pyvcp.do11 => or2.11.in1
+net do12-manual pyvcp.do12 => or2.12.in1
+net do13-manual pyvcp.do13 => or2.13.in1
+net do14-manual pyvcp.do14 => or2.14.in1
+net do15-manual pyvcp.do15 => or2.15.in1
+net do16-manual pyvcp.do16 => or2.16.in1
+net do17-manual pyvcp.do17 => or2.17.in1
+net do18-manual pyvcp.do18 => or2.18.in1
+net do19-manual pyvcp.do19 => or2.19.in1
+net do20-manual pyvcp.do20 => or2.20.in1
+net do21-manual pyvcp.do21 => or2.21.in1
+net do22-manual pyvcp.do22 => or2.22.in1
+net do23-manual pyvcp.do23 => or2.23.in1
+net do24-manual pyvcp.do24 => or2.24.in1
+net do25-manual pyvcp.do25 => or2.25.in1
+net do26-manual pyvcp.do26 => or2.26.in1
+net do27-manual pyvcp.do27 => or2.27.in1
+net do28-manual pyvcp.do28 => or2.28.in1
+net do29-manual pyvcp.do29 => or2.29.in1
+net do30-manual pyvcp.do30 => or2.30.in1
+net do31-manual pyvcp.do31 => or2.31.in1
+net do00-bit or2.0.out => conv-bit-float.0.in
+net do01-bit or2.1.out => conv-bit-float.1.in
+net do02-bit or2.2.out => conv-bit-float.2.in
+net do03-bit or2.3.out => conv-bit-float.3.in
+net do04-bit or2.4.out => conv-bit-float.4.in
+net do05-bit or2.5.out => conv-bit-float.5.in
+net do06-bit or2.6.out => conv-bit-float.6.in
+net do07-bit or2.7.out => conv-bit-float.7.in
+net do08-bit or2.8.out => conv-bit-float.8.in
+net do09-bit or2.9.out => conv-bit-float.9.in
+net do10-bit or2.10.out => conv-bit-float.10.in
+net do11-bit or2.11.out => conv-bit-float.11.in
+net do12-bit or2.12.out => conv-bit-float.12.in
+net do13-bit or2.13.out => conv-bit-float.13.in
+net do14-bit or2.14.out => conv-bit-float.14.in
+net do15-bit or2.15.out => conv-bit-float.15.in
+net do16-bit or2.16.out => conv-bit-float.16.in
+net do17-bit or2.17.out => conv-bit-float.17.in
+net do18-bit or2.18.out => conv-bit-float.18.in
+net do19-bit or2.19.out => conv-bit-float.19.in
+net do20-bit or2.20.out => conv-bit-float.20.in
+net do21-bit or2.21.out => conv-bit-float.21.in
+net do22-bit or2.22.out => conv-bit-float.22.in
+net do23-bit or2.23.out => conv-bit-float.23.in
+net do24-bit or2.24.out => conv-bit-float.24.in
+net do25-bit or2.25.out => conv-bit-float.25.in
+net do26-bit or2.26.out => conv-bit-float.26.in
+net do27-bit or2.27.out => conv-bit-float.27.in
+net do28-bit or2.28.out => conv-bit-float.28.in
+net do29-bit or2.29.out => conv-bit-float.29.in
+net do30-bit or2.30.out => conv-bit-float.30.in
+net do31-bit or2.31.out => conv-bit-float.31.in
+
+net do00-f conv-bit-float.0.out => mult2.0.in0
+net do01-f conv-bit-float.1.out => mult2.1.in0
+net do02-f conv-bit-float.2.out => mult2.2.in0
+net do03-f conv-bit-float.3.out => mult2.3.in0
+net do04-f conv-bit-float.4.out => mult2.4.in0
+net do05-f conv-bit-float.5.out => mult2.5.in0
+net do06-f conv-bit-float.6.out => mult2.6.in0
+net do07-f conv-bit-float.7.out => mult2.7.in0
+net do08-f conv-bit-float.8.out => mult2.8.in0
+net do09-f conv-bit-float.9.out => mult2.9.in0
+net do10-f conv-bit-float.10.out => mult2.10.in0
+net do11-f conv-bit-float.11.out => mult2.11.in0
+net do12-f conv-bit-float.12.out => mult2.12.in0
+net do13-f conv-bit-float.13.out => mult2.13.in0
+net do14-f conv-bit-float.14.out => mult2.14.in0
+net do15-f conv-bit-float.15.out => mult2.15.in0
+net do16-f conv-bit-float.16.out => mult2.16.in0
+net do17-f conv-bit-float.17.out => mult2.17.in0
+net do18-f conv-bit-float.18.out => mult2.18.in0
+net do19-f conv-bit-float.19.out => mult2.19.in0
+net do20-f conv-bit-float.20.out => mult2.20.in0
+net do21-f conv-bit-float.21.out => mult2.21.in0
+net do22-f conv-bit-float.22.out => mult2.22.in0
+net do23-f conv-bit-float.23.out => mult2.23.in0
+net do24-f conv-bit-float.24.out => mult2.24.in0
+net do25-f conv-bit-float.25.out => mult2.25.in0
+net do26-f conv-bit-float.26.out => mult2.26.in0
+net do27-f conv-bit-float.27.out => mult2.27.in0
+net do28-f conv-bit-float.28.out => mult2.28.in0
+net do29-f conv-bit-float.29.out => mult2.29.in0
+net do30-f conv-bit-float.30.out => mult2.30.in0
+net do31-f conv-bit-float.31.out => mult2.31.in0
+
+net do-sum00a mult2.0.out => sum2.0.in0
+net do-sum00b mult2.1.out => sum2.0.in1
+net do-sum01a sum2.0.out => sum2.1.in0
+net do-sum01b mult2.2.out => sum2.1.in1
+net do-sum02a sum2.1.out => sum2.2.in0
+net do-sum02b mult2.3.out => sum2.2.in1
+net do-sum03a sum2.2.out => sum2.3.in0
+net do-sum03b mult2.4.out => sum2.3.in1
+net do-sum04a sum2.3.out => sum2.4.in0
+net do-sum04b mult2.5.out => sum2.4.in1
+net do-sum05a sum2.4.out => sum2.5.in0
+net do-sum05b mult2.6.out => sum2.5.in1
+net do-sum06a sum2.5.out => sum2.6.in0
+net do-sum06b mult2.7.out => sum2.6.in1
+net do-sum07a sum2.6.out => sum2.7.in0
+net do-sum07b mult2.8.out => sum2.7.in1
+net do-sum08a sum2.7.out => sum2.8.in0
+net do-sum08b mult2.9.out => sum2.8.in1
+net do-sum09a sum2.8.out => sum2.9.in0
+net do-sum09b mult2.10.out => sum2.9.in1
+net do-sum10a sum2.9.out => sum2.10.in0
+net do-sum10b mult2.11.out => sum2.10.in1
+net do-sum11a sum2.10.out => sum2.11.in0
+net do-sum11b mult2.12.out => sum2.11.in1
+net do-sum12a sum2.11.out => sum2.12.in0
+net do-sum12b mult2.13.out => sum2.12.in1
+net do-sum13a sum2.12.out => sum2.13.in0
+net do-sum13b mult2.14.out => sum2.13.in1
+net do-sum14a sum2.13.out => sum2.14.in0
+net do-sum14b mult2.15.out => sum2.14.in1
+net do-sum15a sum2.14.out => sum2.15.in0
+net do-sum15b mult2.16.out => sum2.15.in1
+net do-sum16a sum2.15.out => sum2.16.in0
+net do-sum16b mult2.17.out => sum2.16.in1
+net do-sum17a sum2.16.out => sum2.17.in0
+net do-sum17b mult2.18.out => sum2.17.in1
+net do-sum18a sum2.17.out => sum2.18.in0
+net do-sum18b mult2.19.out => sum2.18.in1
+net do-sum19a sum2.18.out => sum2.19.in0
+net do-sum19b mult2.20.out => sum2.19.in1
+net do-sum20a sum2.19.out => sum2.20.in0
+net do-sum20b mult2.21.out => sum2.20.in1
+net do-sum21a sum2.20.out => sum2.21.in0
+net do-sum21b mult2.22.out => sum2.21.in1
+net do-sum22a sum2.21.out => sum2.22.in0
+net do-sum22b mult2.23.out => sum2.22.in1
+net do-sum23a sum2.22.out => sum2.23.in0
+net do-sum23b mult2.24.out => sum2.23.in1
+net do-sum24a sum2.23.out => sum2.24.in0
+net do-sum24b mult2.25.out => sum2.24.in1
+net do-sum25a sum2.24.out => sum2.25.in0
+net do-sum25b mult2.26.out => sum2.25.in1
+net do-sum26a sum2.25.out => sum2.26.in0
+net do-sum26b mult2.27.out => sum2.26.in1
+net do-sum27a sum2.26.out => sum2.27.in0
+net do-sum27b mult2.28.out => sum2.27.in1
+net do-sum28a sum2.27.out => sum2.28.in0
+net do-sum28b mult2.29.out => sum2.28.in1
+net do-sum29a sum2.28.out => sum2.29.in0
+net do-sum29b mult2.30.out => sum2.29.in1
+net do-sum30a sum2.29.out => sum2.30.in0
+net do-sum30b mult2.31.out => sum2.30.in1
+
+net do-word-f sum2.30.out => conv-float-u32.0.in
+net do-word   conv-float-u32.0.out => lcec.0.EC3A_DO.do_word
+
+# DI -> PyVCP LED (ใช้ signal เดิม motion-di-xx ห้ามจับ conv-u32-bit.*.out ซ้ำ)
+net motion-di-00 => pyvcp.di00
+net motion-di-01 => pyvcp.di01
+net motion-di-02 => pyvcp.di02
+net motion-di-03 => pyvcp.di03
+net motion-di-04 => pyvcp.di04
+net motion-di-05 => pyvcp.di05
+net motion-di-06 => pyvcp.di06
+net motion-di-07 => pyvcp.di07
+net motion-di-08 => pyvcp.di08
+net motion-di-09 => pyvcp.di09
+net motion-di-10 => pyvcp.di10
+net motion-di-11 => pyvcp.di11
+net motion-di-12 => pyvcp.di12
+net motion-di-13 => pyvcp.di13
+net motion-di-14 => pyvcp.di14
+net motion-di-15 => pyvcp.di15
+net motion-di-16 => pyvcp.di16
+net motion-di-17 => pyvcp.di17
+net motion-di-18 => pyvcp.di18
+net motion-di-19 => pyvcp.di19
+net motion-di-20 => pyvcp.di20
+net motion-di-21 => pyvcp.di21
+net motion-di-22 => pyvcp.di22
+net motion-di-23 => pyvcp.di23
+net motion-di-24 => pyvcp.di24
+net motion-di-25 => pyvcp.di25
+net motion-di-26 => pyvcp.di26
+net motion-di-27 => pyvcp.di27
+net motion-di-28 => pyvcp.di28
+net motion-di-29 => pyvcp.di29
+net motion-di-30 => pyvcp.di30
+net motion-di-31 => pyvcp.di31

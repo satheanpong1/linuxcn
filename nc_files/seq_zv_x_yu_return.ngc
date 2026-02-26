@@ -1,0 +1,20 @@
+%
+(Sequence per request: ZV -> X -> YU, then return: YU -> X -> ZV)
+G21     (mm)
+G90     (absolute)
+G94     (feed/min)
+
+F2000
+
+(--- Go to target ---)
+G0 Z350 V350
+G0 X-600
+G0 Y90 U-120
+
+(--- Return to zero ---)
+G0 Y0 U0
+G0 X0
+G0 Z0 V0
+
+M2
+%

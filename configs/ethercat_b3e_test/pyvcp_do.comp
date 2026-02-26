@@ -1,0 +1,23 @@
+component pyvcp_do "Combine PyVCP checkbuttons into an EC3A DO word";
+
+pin in bit do0 "Toggle for DO bit 0";
+pin in bit do1 "Toggle for DO bit 1";
+pin in bit do2 "Toggle for DO bit 2";
+pin in bit do3 "Toggle for DO bit 3";
+pin in bit do4 "Toggle for DO bit 4";
+pin in bit do5 "Toggle for DO bit 5";
+pin out u32 word "Aggregated DO word";
+
+function _;
+license "GPL";
+;;
+FUNCTION(_) {
+    unsigned int w = 0;
+    if (do0) w |= (1U << 0);
+    if (do1) w |= (1U << 1);
+    if (do2) w |= (1U << 2);
+    if (do3) w |= (1U << 3);
+    if (do4) w |= (1U << 4);
+    if (do5) w |= (1U << 5);
+    word = w;
+}

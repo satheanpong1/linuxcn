@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pyvcp>
+
+    <label text="Machine"/>
+    <hbox>
+        <button halpin="home_all" text="HOME ALL"/>
+    </hbox>
+
+    <spacer/>
+
+    <label text="EC3A DO test (bit0..bit31)"/>
+    <hbox>
+        <vbox>
+            <checkbutton halpin="do0"  text="DO0"/>
+            <checkbutton halpin="do1"  text="DO1"/>
+            <checkbutton halpin="do2"  text="DO2"/>
+            <checkbutton halpin="do3"  text="DO3"/>
+        </vbox>
+        <vbox>
+            <checkbutton halpin="do4"  text="DO4"/>
+            <checkbutton halpin="do5"  text="DO5"/>
+            <checkbutton halpin="do6"  text="DO6"/>
+            <checkbutton halpin="do7"  text="DO7"/>
+        </vbox>
+        <vbox>
+            <checkbutton halpin="do8"  text="DO8"/>
+            <checkbutton halpin="do9"  text="DO9"/>
+            <checkbutton halpin="do10" text="DO10"/>
+            <checkbutton halpin="do11" text="DO11"/>
+        </vbox>
+        <vbox>
+            <checkbutton halpin="do12" text="DO12"/>
+            <checkbutton halpin="do13" text="DO13"/>
+            <checkbutton halpin="do14" text="DO14"/>
+            <checkbutton halpin="do15" text="DO15"/>
+        </vbox>
+        <vbox>
+            <checkbutton halpin="do16" text="DO16"/>
+            <checkbutton halpin="do17" text="DO17"/>
+            <checkbutton halpin="do18" text="DO18"/>
+            <checkbutton halpin="do19" text="DO19"/>
+        </vbox>
+        <vbox>
+            <checkbutton halpin="do20" text="DO20"/>
+            <checkbutton halpin="do21" text="DO21"/>
+            <checkbutton halpin="do22" text="DO22"/>
+            <checkbutton halpin="do23" text="DO23"/>
+        </vbox>
+        <vbox>
+            <checkbutton halpin="do24" text="DO24"/>
+            <checkbutton halpin="do25" text="DO25"/>
+            <checkbutton halpin="do26" text="DO26"/>
+            <checkbutton halpin="do27" text="DO27"/>
+        </vbox>
+        <vbox>
+            <checkbutton halpin="do28" text="DO28"/>
+            <checkbutton halpin="do29" text="DO29"/>
+            <checkbutton halpin="do30" text="DO30"/>
+            <checkbutton halpin="do31" text="DO31"/>
+        </vbox>
+    </hbox>
+
+    <spacer/>
+
+    <!-- ✅ แก้ DI ให้ “มีเลข” โดยทำ led + label คู่กัน -->
+    <label text="EC3A DI test (bit0..bit31)"/>
+    <hbox>
+        <vbox>
+            <hbox><led halpin="di00"/><label text="DI00"/></hbox>
+            <hbox><led halpin="di01"/><label text="DI01"/></hbox>
+            <hbox><led halpin="di02"/><label text="DI02"/></hbox>
+            <hbox><led halpin="di03"/><label text="DI03"/></hbox>
+        </vbox>
+        <vbox>
+            <hbox><led halpin="di04"/><label text="DI04"/></hbox>
+            <hbox><led halpin="di05"/><label text="DI05"/></hbox>
+            <hbox><led halpin="di06"/><label text="DI06"/></hbox>
+            <hbox><led halpin="di07"/><label text="DI07"/></hbox>
+        </vbox>
+        <vbox>
+            <hbox><led halpin="di08"/><label text="DI08"/></hbox>
+            <hbox><led halpin="di09"/><label text="DI09"/></hbox>
+            <hbox><led halpin="di10"/><label text="DI10"/></hbox>
+            <hbox><led halpin="di11"/><label text="DI11"/></hbox>
+        </vbox>
+        <vbox>
+            <hbox><led halpin="di12"/><label text="DI12"/></hbox>
+            <hbox><led halpin="di13"/><label text="DI13"/></hbox>
+            <hbox><led halpin="di14"/><label text="DI14"/></hbox>
+            <hbox><led halpin="di15"/><label text="DI15"/></hbox>
+        </vbox>
+        <vbox>
+            <hbox><led halpin="di16"/><label text="DI16"/></hbox>
+            <hbox><led halpin="di17"/><label text="DI17"/></hbox>
+            <hbox><led halpin="di18"/><label text="DI18"/></hbox>
+            <hbox><led halpin="di19"/><label text="DI19"/></hbox>
+        </vbox>
+        <vbox>
+            <hbox><led halpin="di20"/><label text="DI20"/></hbox>
+            <hbox><led halpin="di21"/><label text="DI21"/></hbox>
+            <hbox><led halpin="di22"/><label text="DI22"/></hbox>
+            <hbox><led halpin="di23"/><label text="DI23"/></hbox>
+        </vbox>
+        <vbox>
+            <hbox><led halpin="di24"/><label text="DI24"/></hbox>
+            <hbox><led halpin="di25"/><label text="DI25"/></hbox>
+            <hbox><led halpin="di26"/><label text="DI26"/></hbox>
+            <hbox><led halpin="di27"/><label text="DI27"/></hbox>
+        </vbox>
+        <vbox>
+            <hbox><led halpin="di28"/><label text="DI28"/></hbox>
+            <hbox><led halpin="di29"/><label text="DI29"/></hbox>
+            <hbox><led halpin="di30"/><label text="DI30"/></hbox>
+            <hbox><led halpin="di31"/><label text="DI31"/></hbox>
+        </vbox>
+    </hbox>
+
+</pyvcp>

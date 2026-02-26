@@ -1,0 +1,77 @@
+component ec3a_di "Decode EC3A DI word into 32 bit pins";
+
+pin in u32 word "Input DI word";
+pin out bit di00;
+pin out bit di01;
+pin out bit di02;
+pin out bit di03;
+pin out bit di04;
+pin out bit di05;
+pin out bit di06;
+pin out bit di07;
+pin out bit di08;
+pin out bit di09;
+pin out bit di10;
+pin out bit di11;
+pin out bit di12;
+pin out bit di13;
+pin out bit di14;
+pin out bit di15;
+pin out bit di16;
+pin out bit di17;
+pin out bit di18;
+pin out bit di19;
+pin out bit di20;
+pin out bit di21;
+pin out bit di22;
+pin out bit di23;
+pin out bit di24;
+pin out bit di25;
+pin out bit di26;
+pin out bit di27;
+pin out bit di28;
+pin out bit di29;
+pin out bit di30;
+pin out bit di31;
+
+function _;
+license "GPL";
+;;
+#include <stdint.h>
+#define SET_BIT(pin, val, bit) (pin = ((val >> bit) & 1U))
+
+FUNCTION(_) {
+    uint32_t v = word;
+    SET_BIT(di00, v, 0);
+    SET_BIT(di01, v, 1);
+    SET_BIT(di02, v, 2);
+    SET_BIT(di03, v, 3);
+    SET_BIT(di04, v, 4);
+    SET_BIT(di05, v, 5);
+    SET_BIT(di06, v, 6);
+    SET_BIT(di07, v, 7);
+    SET_BIT(di08, v, 8);
+    SET_BIT(di09, v, 9);
+    SET_BIT(di10, v, 10);
+    SET_BIT(di11, v, 11);
+    SET_BIT(di12, v, 12);
+    SET_BIT(di13, v, 13);
+    SET_BIT(di14, v, 14);
+    SET_BIT(di15, v, 15);
+    SET_BIT(di16, v, 16);
+    SET_BIT(di17, v, 17);
+    SET_BIT(di18, v, 18);
+    SET_BIT(di19, v, 19);
+    SET_BIT(di20, v, 20);
+    SET_BIT(di21, v, 21);
+    SET_BIT(di22, v, 22);
+    SET_BIT(di23, v, 23);
+    SET_BIT(di24, v, 24);
+    SET_BIT(di25, v, 25);
+    SET_BIT(di26, v, 26);
+    SET_BIT(di27, v, 27);
+    SET_BIT(di28, v, 28);
+    SET_BIT(di29, v, 29);
+    SET_BIT(di30, v, 30);
+    SET_BIT(di31, v, 31);
+}

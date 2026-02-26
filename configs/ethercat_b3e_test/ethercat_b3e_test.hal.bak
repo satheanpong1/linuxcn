@@ -1,0 +1,53 @@
+# ========== EtherCAT + LinuxCNC (JOINT0 -> B3E_0) ==========
+
+# ⚠️ หมายเหตุ: ไม่ต้อง loadrt threads / ไม่ต้อง start
+# LinuxCNC จะสร้าง servo-thread จาก [EMCMOT]SERVO_PERIOD ให้อัตโนมัติ
+
+# ---------- EtherCAT ----------
+loadusr -W lcec_conf /home/clara/ethercat-mixed.xml
+loadrt lcec
+
+# ---------- converters mm <-> PUU ----------
+loadrt conv_float_s32 count=1
+loadrt conv_s32_float count=1
+
+# ---------- mux2 สำหรับ controlword ----------
+loadrt mux2 count=1
+
+# ---------- ผูกเข้ากับ servo-thread ----------
+addf lcec.read-all      servo-thread
+addf conv_float_s32.0   servo-thread
+addf conv_s32_float.0   servo-thread
+addf mux2.0             servo-thread
+addf lcec.write-all     servo-thread
+
+# ---------- scale mm <-> PUU ----------
+# ถ้า pitch บอลสกรู = 5 mm/รอบ, E-Gear = 1:1:
+# PUU/mm = 16777216 / 5 ≈ 3355443.2
+setp conv_float_s32.0.gain   3355443      # mm -> PUU
+setp conv_s32_float.0.gain   0.000000298  # ~1/3355443, PUU -> mm
+
+# ---------- JOINT0 <-> B3E_0 ----------
+# คำสั่งตำแหน่งจาก LinuxCNC (mm) -> PUU -> drive target-position
+net x-pos-cmd       joint.0.motor-pos-cmd     => conv_float_s32.0.in
+net x-pos-cmd-ppu   conv_float_s32.0.out-s32  => lcec.0.B3E_0.target-position
+
+# ฟีดแบ็กตำแหน่งจาก drive (PUU) -> mm -> joint.0.motor-pos-fb
+net x-pos-fb-ppu    lcec.0.B3E_0.actual-position => conv_s32_float.0.in-s32
+net x-pos-fb        conv_s32_float.0.out        => joint.0.motor-pos-fb
+
+# ---------- Enable / Fault mapping ----------
+# mux2: in0 = 6 (Shutdown), in1 = 15 (Enable)
+setp mux2.0.in0 6
+setp mux2.0.in1 15
+
+# joint.0.amp-enable-out จาก LinuxCNC -> sel ของ mux2
+net x-amp-enable     joint.0.amp-enable-out => mux2.0.sel
+
+# ผลจาก mux2 -> cia-controlword ของ B3E_0
+net x-controlword    mux2.0.out-s32        => lcec.0.B3E_0.cia-controlword
+
+# เอา statusword มาโยนเข้าช่อง fault คร่าว ๆ (ยังไม่ได้ decode bit)
+net x-statusword     lcec.0.B3E_0.cia-statusword => joint.0.amp-fault-in
+
+# ❌ ไม่มีคำสั่ง start ที่นี่ ปล่อยให้ LinuxCNC จัดการเอง

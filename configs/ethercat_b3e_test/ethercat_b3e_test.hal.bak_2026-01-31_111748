@@ -1,0 +1,346 @@
+# ========== EtherCAT + LinuxCNC HAL (Standard Mode) ==========
+
+# 1. Load Kinematics, Motion, EtherCAT, CIA-402, and DO test panel
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS num_dio=64
+loadusr -W lcec_conf /home/clara/ethercat-mixed.xml
+loadrt lcec
+loadrt cia402 count=7
+
+setp cia402.0.csp-mode 1
+setp cia402.0.pos-scale 279620
+setp cia402.1.csp-mode 1
+setp cia402.1.pos-scale -279620
+setp cia402.2.csp-mode 1
+setp cia402.2.pos-scale 1600000
+setp cia402.3.csp-mode 1
+setp cia402.3.pos-scale 1677721
+setp cia402.4.csp-mode 1
+setp cia402.4.pos-scale -1600000
+setp cia402.5.csp-mode 1
+setp cia402.5.pos-scale 1677721
+setp cia402.6.csp-mode 1
+setp cia402.6.pos-scale 2077721
+
+# 2. Servo thread scheduling
+addf motion-command-handler servo-thread
+addf lcec.read-all        servo-thread
+addf cia402.0.read-all    servo-thread
+addf cia402.1.read-all    servo-thread
+addf cia402.2.read-all    servo-thread
+addf cia402.3.read-all    servo-thread
+addf cia402.4.read-all    servo-thread
+addf cia402.5.read-all    servo-thread
+addf cia402.6.read-all    servo-thread
+addf motion-controller    servo-thread
+addf cia402.0.write-all   servo-thread
+addf cia402.1.write-all   servo-thread
+addf cia402.2.write-all   servo-thread
+addf cia402.3.write-all   servo-thread
+addf cia402.4.write-all   servo-thread
+addf cia402.5.write-all   servo-thread
+addf cia402.6.write-all   servo-thread
+addf lcec.write-all       servo-thread
+
+# 3. Net joints/axes to CIA402 instances (mapping: 0=A,1=B,2=Z,3=Y,4=V,5=U,6=X)
+
+# Axis A (joint0 -> cia402.0 -> B3E_2)
+net a-pos-cmd     joint.0.motor-pos-cmd  => cia402.0.pos-cmd
+net a-pos-fb      cia402.0.pos-fb        => joint.0.motor-pos-fb
+net a-enable      joint.0.amp-enable-out => cia402.0.enable
+net a-controlword         cia402.0.controlword         => lcec.0.B3E_2.cia-controlword
+net a-opmode              cia402.0.opmode              => lcec.0.B3E_2.opmode
+net a-target-pos          cia402.0.drv-target-position => lcec.0.B3E_2.target-position
+net a-target-vel          cia402.0.drv-target-velocity => lcec.0.B3E_2.target-velocity
+net a-statusword          lcec.0.B3E_2.cia-statusword  => cia402.0.statusword
+net a-opmode-display      lcec.0.B3E_2.opmode-display  => cia402.0.opmode-display
+net a-drv-act-pos         lcec.0.B3E_2.actual-position => cia402.0.drv-actual-position
+net a-drv-act-vel         lcec.0.B3E_2.actual-velocity => cia402.0.drv-actual-velocity
+
+# Axis B (joint1 -> cia402.1 -> B3E_3)
+net b-pos-cmd     joint.1.motor-pos-cmd  => cia402.1.pos-cmd
+net b-pos-fb      cia402.1.pos-fb        => joint.1.motor-pos-fb
+net b-enable      joint.1.amp-enable-out => cia402.1.enable
+net b-controlword         cia402.1.controlword         => lcec.0.B3E_3.cia-controlword
+net b-opmode              cia402.1.opmode              => lcec.0.B3E_3.opmode
+net b-target-pos          cia402.1.drv-target-position => lcec.0.B3E_3.target-position
+net b-target-vel          cia402.1.drv-target-velocity => lcec.0.B3E_3.target-velocity
+net b-statusword          lcec.0.B3E_3.cia-statusword  => cia402.1.statusword
+net b-opmode-display      lcec.0.B3E_3.opmode-display  => cia402.1.opmode-display
+net b-drv-act-pos         lcec.0.B3E_3.actual-position => cia402.1.drv-actual-position
+net b-drv-act-vel         lcec.0.B3E_3.actual-velocity => cia402.1.drv-actual-velocity
+
+# Axis Z (joint2 -> cia402.2 -> B3E_4)
+net z-pos-cmd     joint.2.motor-pos-cmd  => cia402.2.pos-cmd
+net z-pos-fb      cia402.2.pos-fb        => joint.2.motor-pos-fb
+net z-enable      joint.2.amp-enable-out => cia402.2.enable
+net z-controlword         cia402.2.controlword         => lcec.0.B3E_4.cia-controlword
+net z-opmode              cia402.2.opmode              => lcec.0.B3E_4.opmode
+net z-target-pos          cia402.2.drv-target-position => lcec.0.B3E_4.target-position
+net z-target-vel          cia402.2.drv-target-velocity => lcec.0.B3E_4.target-velocity
+net z-statusword          lcec.0.B3E_4.cia-statusword  => cia402.2.statusword
+net z-opmode-display      lcec.0.B3E_4.opmode-display  => cia402.2.opmode-display
+net z-drv-act-pos         lcec.0.B3E_4.actual-position => cia402.2.drv-actual-position
+net z-drv-act-vel         lcec.0.B3E_4.actual-velocity => cia402.2.drv-actual-velocity
+
+# Axis Y (joint3 -> cia402.3 -> B3E_5)
+net y-pos-cmd     joint.3.motor-pos-cmd  => cia402.3.pos-cmd
+net y-pos-fb      cia402.3.pos-fb        => joint.3.motor-pos-fb
+net y-enable      joint.3.amp-enable-out => cia402.3.enable
+net y-controlword         cia402.3.controlword         => lcec.0.B3E_5.cia-controlword
+net y-opmode              cia402.3.opmode              => lcec.0.B3E_5.opmode
+net y-target-pos          cia402.3.drv-target-position => lcec.0.B3E_5.target-position
+net y-target-vel          cia402.3.drv-target-velocity => lcec.0.B3E_5.target-velocity
+net y-statusword          lcec.0.B3E_5.cia-statusword  => cia402.3.statusword
+net y-opmode-display      lcec.0.B3E_5.opmode-display  => cia402.3.opmode-display
+net y-drv-act-pos         lcec.0.B3E_5.actual-position => cia402.3.drv-actual-position
+net y-drv-act-vel         lcec.0.B3E_5.actual-velocity => cia402.3.drv-actual-velocity
+
+# Axis V (joint4 -> cia402.4 -> B3E_8)
+net v-pos-cmd     joint.4.motor-pos-cmd  => cia402.4.pos-cmd
+net v-pos-fb      cia402.4.pos-fb        => joint.4.motor-pos-fb
+net v-enable      joint.4.amp-enable-out => cia402.4.enable
+net v-controlword         cia402.4.controlword         => lcec.0.B3E_8.cia-controlword
+net v-opmode              cia402.4.opmode              => lcec.0.B3E_8.opmode
+net v-target-pos          cia402.4.drv-target-position => lcec.0.B3E_8.target-position
+net v-target-vel          cia402.4.drv-target-velocity => lcec.0.B3E_8.target-velocity
+net v-statusword          lcec.0.B3E_8.cia-statusword  => cia402.4.statusword
+net v-opmode-display      lcec.0.B3E_8.opmode-display  => cia402.4.opmode-display
+net v-drv-act-pos         lcec.0.B3E_8.actual-position => cia402.4.drv-actual-position
+net v-drv-act-vel         lcec.0.B3E_8.actual-velocity => cia402.4.drv-actual-velocity
+
+# Axis U (joint5 -> cia402.5 -> B3E_7)
+net u-pos-cmd     joint.5.motor-pos-cmd  => cia402.5.pos-cmd
+net u-pos-fb      cia402.5.pos-fb        => joint.5.motor-pos-fb
+net u-enable      joint.5.amp-enable-out => cia402.5.enable
+net u-controlword         cia402.5.controlword         => lcec.0.B3E_7.cia-controlword
+net u-opmode              cia402.5.opmode              => lcec.0.B3E_7.opmode
+net u-target-pos          cia402.5.drv-target-position => lcec.0.B3E_7.target-position
+net u-target-vel          cia402.5.drv-target-velocity => lcec.0.B3E_7.target-velocity
+net u-statusword          lcec.0.B3E_7.cia-statusword  => cia402.5.statusword
+net u-opmode-display      lcec.0.B3E_7.opmode-display  => cia402.5.opmode-display
+net u-drv-act-pos         lcec.0.B3E_7.actual-position => cia402.5.drv-actual-position
+net u-drv-act-vel         lcec.0.B3E_7.actual-velocity => cia402.5.drv-actual-velocity
+
+# Axis X (joint6 -> cia402.6 -> B3E_6)
+net x-pos-cmd     joint.6.motor-pos-cmd  => cia402.6.pos-cmd
+net x-pos-fb      cia402.6.pos-fb        => joint.6.motor-pos-fb
+net x-enable      joint.6.amp-enable-out => cia402.6.enable
+net x-controlword         cia402.6.controlword         => lcec.0.B3E_6.cia-controlword
+net x-opmode              cia402.6.opmode              => lcec.0.B3E_6.opmode
+net x-target-pos          cia402.6.drv-target-position => lcec.0.B3E_6.target-position
+net x-target-vel          cia402.6.drv-target-velocity => lcec.0.B3E_6.target-velocity
+net x-statusword          lcec.0.B3E_6.cia-statusword  => cia402.6.statusword
+net x-opmode-display      lcec.0.B3E_6.opmode-display  => cia402.6.opmode-display
+net x-drv-act-pos         lcec.0.B3E_6.actual-position => cia402.6.drv-actual-position
+net x-drv-act-vel         lcec.0.B3E_6.actual-velocity => cia402.6.drv-actual-velocity
+
+# 4. E-STOP / Enable
+setp iocontrol.0.emc-enable-in 1
+
+# 5. Map EC3A DI word into motion digital inputs (supports M66 Pn)
+loadrt bitwise count=32
+loadrt conv_u32_bit count=32
+
+addf bitwise.0  servo-thread
+addf bitwise.1  servo-thread
+addf bitwise.2  servo-thread
+addf bitwise.3  servo-thread
+addf bitwise.4  servo-thread
+addf bitwise.5  servo-thread
+addf bitwise.6  servo-thread
+addf bitwise.7  servo-thread
+addf bitwise.8  servo-thread
+addf bitwise.9  servo-thread
+addf bitwise.10 servo-thread
+addf bitwise.11 servo-thread
+addf bitwise.12 servo-thread
+addf bitwise.13 servo-thread
+addf bitwise.14 servo-thread
+addf bitwise.15 servo-thread
+addf bitwise.16 servo-thread
+addf bitwise.17 servo-thread
+addf bitwise.18 servo-thread
+addf bitwise.19 servo-thread
+addf bitwise.20 servo-thread
+addf bitwise.21 servo-thread
+addf bitwise.22 servo-thread
+addf bitwise.23 servo-thread
+addf bitwise.24 servo-thread
+addf bitwise.25 servo-thread
+addf bitwise.26 servo-thread
+addf bitwise.27 servo-thread
+addf bitwise.28 servo-thread
+addf bitwise.29 servo-thread
+addf bitwise.30 servo-thread
+addf bitwise.31 servo-thread
+
+addf conv-u32-bit.0  servo-thread
+addf conv-u32-bit.1  servo-thread
+addf conv-u32-bit.2  servo-thread
+addf conv-u32-bit.3  servo-thread
+addf conv-u32-bit.4  servo-thread
+addf conv-u32-bit.5  servo-thread
+addf conv-u32-bit.6  servo-thread
+addf conv-u32-bit.7  servo-thread
+addf conv-u32-bit.8  servo-thread
+addf conv-u32-bit.9  servo-thread
+addf conv-u32-bit.10 servo-thread
+addf conv-u32-bit.11 servo-thread
+addf conv-u32-bit.12 servo-thread
+addf conv-u32-bit.13 servo-thread
+addf conv-u32-bit.14 servo-thread
+addf conv-u32-bit.15 servo-thread
+addf conv-u32-bit.16 servo-thread
+addf conv-u32-bit.17 servo-thread
+addf conv-u32-bit.18 servo-thread
+addf conv-u32-bit.19 servo-thread
+addf conv-u32-bit.20 servo-thread
+addf conv-u32-bit.21 servo-thread
+addf conv-u32-bit.22 servo-thread
+addf conv-u32-bit.23 servo-thread
+addf conv-u32-bit.24 servo-thread
+addf conv-u32-bit.25 servo-thread
+addf conv-u32-bit.26 servo-thread
+addf conv-u32-bit.27 servo-thread
+addf conv-u32-bit.28 servo-thread
+addf conv-u32-bit.29 servo-thread
+addf conv-u32-bit.30 servo-thread
+addf conv-u32-bit.31 servo-thread
+
+# mask bits
+setp bitwise.0.in1   1
+setp bitwise.1.in1   2
+setp bitwise.2.in1   4
+setp bitwise.3.in1   8
+setp bitwise.4.in1   16
+setp bitwise.5.in1   32
+setp bitwise.6.in1   64
+setp bitwise.7.in1   128
+setp bitwise.8.in1   256
+setp bitwise.9.in1   512
+setp bitwise.10.in1 1024
+setp bitwise.11.in1 2048
+setp bitwise.12.in1 4096
+setp bitwise.13.in1 8192
+setp bitwise.14.in1 16384
+setp bitwise.15.in1 32768
+setp bitwise.16.in1 65536
+setp bitwise.17.in1 131072
+setp bitwise.18.in1 262144
+setp bitwise.19.in1 524288
+setp bitwise.20.in1 1048576
+setp bitwise.21.in1 2097152
+setp bitwise.22.in1 4194304
+setp bitwise.23.in1 8388608
+setp bitwise.24.in1 16777216
+setp bitwise.25.in1 33554432
+setp bitwise.26.in1 67108864
+setp bitwise.27.in1 134217728
+setp bitwise.28.in1 268435456
+setp bitwise.29.in1 536870912
+setp bitwise.30.in1 1073741824
+setp bitwise.31.in1 2147483648
+
+# bring in EC3A DI word  (FIXED: no "\" and no mega-long line)
+net di-word lcec.0.EC3A_DI.di_word
+net di-word => bitwise.0.in0
+net di-word => bitwise.1.in0
+net di-word => bitwise.2.in0
+net di-word => bitwise.3.in0
+net di-word => bitwise.4.in0
+net di-word => bitwise.5.in0
+net di-word => bitwise.6.in0
+net di-word => bitwise.7.in0
+net di-word => bitwise.8.in0
+net di-word => bitwise.9.in0
+net di-word => bitwise.10.in0
+net di-word => bitwise.11.in0
+net di-word => bitwise.12.in0
+net di-word => bitwise.13.in0
+net di-word => bitwise.14.in0
+net di-word => bitwise.15.in0
+net di-word => bitwise.16.in0
+net di-word => bitwise.17.in0
+net di-word => bitwise.18.in0
+net di-word => bitwise.19.in0
+net di-word => bitwise.20.in0
+net di-word => bitwise.21.in0
+net di-word => bitwise.22.in0
+net di-word => bitwise.23.in0
+net di-word => bitwise.24.in0
+net di-word => bitwise.25.in0
+net di-word => bitwise.26.in0
+net di-word => bitwise.27.in0
+net di-word => bitwise.28.in0
+net di-word => bitwise.29.in0
+net di-word => bitwise.30.in0
+net di-word => bitwise.31.in0
+
+# mask -> bool
+net di00-u32 bitwise.0.out-and  => conv-u32-bit.0.in
+net di01-u32 bitwise.1.out-and  => conv-u32-bit.1.in
+net di02-u32 bitwise.2.out-and  => conv-u32-bit.2.in
+net di03-u32 bitwise.3.out-and  => conv-u32-bit.3.in
+net di04-u32 bitwise.4.out-and  => conv-u32-bit.4.in
+net di05-u32 bitwise.5.out-and  => conv-u32-bit.5.in
+net di06-u32 bitwise.6.out-and  => conv-u32-bit.6.in
+net di07-u32 bitwise.7.out-and  => conv-u32-bit.7.in
+net di08-u32 bitwise.8.out-and  => conv-u32-bit.8.in
+net di09-u32 bitwise.9.out-and  => conv-u32-bit.9.in
+net di10-u32 bitwise.10.out-and => conv-u32-bit.10.in
+net di11-u32 bitwise.11.out-and => conv-u32-bit.11.in
+net di12-u32 bitwise.12.out-and => conv-u32-bit.12.in
+net di13-u32 bitwise.13.out-and => conv-u32-bit.13.in
+net di14-u32 bitwise.14.out-and => conv-u32-bit.14.in
+net di15-u32 bitwise.15.out-and => conv-u32-bit.15.in
+net di16-u32 bitwise.16.out-and => conv-u32-bit.16.in
+net di17-u32 bitwise.17.out-and => conv-u32-bit.17.in
+net di18-u32 bitwise.18.out-and => conv-u32-bit.18.in
+net di19-u32 bitwise.19.out-and => conv-u32-bit.19.in
+net di20-u32 bitwise.20.out-and => conv-u32-bit.20.in
+net di21-u32 bitwise.21.out-and => conv-u32-bit.21.in
+net di22-u32 bitwise.22.out-and => conv-u32-bit.22.in
+net di23-u32 bitwise.23.out-and => conv-u32-bit.23.in
+net di24-u32 bitwise.24.out-and => conv-u32-bit.24.in
+net di25-u32 bitwise.25.out-and => conv-u32-bit.25.in
+net di26-u32 bitwise.26.out-and => conv-u32-bit.26.in
+net di27-u32 bitwise.27.out-and => conv-u32-bit.27.in
+net di28-u32 bitwise.28.out-and => conv-u32-bit.28.in
+net di29-u32 bitwise.29.out-and => conv-u32-bit.29.in
+net di30-u32 bitwise.30.out-and => conv-u32-bit.30.in
+net di31-u32 bitwise.31.out-and => conv-u32-bit.31.in
+
+# IMPORTANT: สร้าง signal "motion-di-xx" แค่ครั้งเดียว และผูกกับ motion.digital-in-xx แค่ครั้งเดียว
+net motion-di-00 conv-u32-bit.0.out  => motion.digital-in-00
+net motion-di-01 conv-u32-bit.1.out  => motion.digital-in-01
+net motion-di-02 conv-u32-bit.2.out  => motion.digital-in-02
+net motion-di-03 conv-u32-bit.3.out  => motion.digital-in-03
+net motion-di-04 conv-u32-bit.4.out  => motion.digital-in-04
+net motion-di-05 conv-u32-bit.5.out  => motion.digital-in-05
+net motion-di-06 conv-u32-bit.6.out  => motion.digital-in-06
+net motion-di-07 conv-u32-bit.7.out  => motion.digital-in-07
+net motion-di-08 conv-u32-bit.8.out  => motion.digital-in-08
+net motion-di-09 conv-u32-bit.9.out  => motion.digital-in-09
+net motion-di-10 conv-u32-bit.10.out => motion.digital-in-10
+net motion-di-11 conv-u32-bit.11.out => motion.digital-in-11
+net motion-di-12 conv-u32-bit.12.out => motion.digital-in-12
+net motion-di-13 conv-u32-bit.13.out => motion.digital-in-13
+net motion-di-14 conv-u32-bit.14.out => motion.digital-in-14
+net motion-di-15 conv-u32-bit.15.out => motion.digital-in-15
+net motion-di-16 conv-u32-bit.16.out => motion.digital-in-16
+net motion-di-17 conv-u32-bit.17.out => motion.digital-in-17
+net motion-di-18 conv-u32-bit.18.out => motion.digital-in-18
+net motion-di-19 conv-u32-bit.19.out => motion.digital-in-19
+net motion-di-20 conv-u32-bit.20.out => motion.digital-in-20
+net motion-di-21 conv-u32-bit.21.out => motion.digital-in-21
+net motion-di-22 conv-u32-bit.22.out => motion.digital-in-22
+net motion-di-23 conv-u32-bit.23.out => motion.digital-in-23
+net motion-di-24 conv-u32-bit.24.out => motion.digital-in-24
+net motion-di-25 conv-u32-bit.25.out => motion.digital-in-25
+net motion-di-26 conv-u32-bit.26.out => motion.digital-in-26
+net motion-di-27 conv-u32-bit.27.out => motion.digital-in-27
+net motion-di-28 conv-u32-bit.28.out => motion.digital-in-28
+net motion-di-29 conv-u32-bit.29.out => motion.digital-in-29
+net motion-di-30 conv-u32-bit.30.out => motion.digital-in-30
+net motion-di-31 conv-u32-bit.31.out => motion.digital-in-31
